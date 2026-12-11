@@ -1,26 +1,28 @@
-![nest-uor: illustrative local UOR Foundation PNG, not approved project artwork](assets/readme-banner-PLACEHOLDER.png)
-
-*Illustrative placeholder pending Foundation brand review.*
+![Nest UOR project banner](assets/readme-banner.webp)
 
 # nest-uor
 
-**A ruleset-tagged content-addressing experiment for Nanda Town's DataFacts layer.** It offers Python conformance vectors and an optional NANDA plugin, while benchmark comparisons have explicit reconstructed-baseline limitations.
+A checksum can change when the same facts are encoded differently. That makes it hard to distinguish benign re-encoding from a change to the facts themselves.
+
+**Nest UOR is a ruleset-tagged content-addressing experiment for Nanda Town's DataFacts layer.** It offers Python conformance vectors and an optional NANDA plugin, while benchmark comparisons have explicit reconstructed-baseline limitations.
 
 [Scope and requirements](#scope) · [Address behavior](#what-it-changes) · [Evidence](#measured-not-asserted) · [Conformance](#conformance) · [Limitations](#limits) · [Prior art](#prior-art)
 
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-718096)](LICENSE)
 
-
 Structural content addressing for Nanda Town's **DataFacts** layer (layer 12).
 
-Run the conformance vectors — no install, no dependencies, standard library only:
+## Quick start
+
+Use Python 3.10 or newer and Git. Run the conformance vectors from a clean checkout, without installing the package or its optional SDK dependency. The command creates a local checkout; its expected final line is `all vectors pass.`
+
 
 ```bash
 git clone https://github.com/UOR-Foundation/nest-uor && cd nest-uor
 python tests/test_vectors.py      # -> "all vectors pass."
 ```
 
-To use it as a plugin:
+For optional plugin integration, use Python 3.12 or newer with the NANDA SDK. This editable install changes the active Python environment; use an isolated environment.
 
 ```bash
 pip install -e '.[nanda]'
@@ -28,6 +30,18 @@ pip install -e '.[nanda]'
 #   layers:
 #     datafacts: uor_datafacts
 ```
+
+## Contents
+
+- [Quick start](#quick-start)
+- [Scope](#scope)
+- [What it changes](#what-it-changes)
+- [Ruleset identity](#jcs1-is-rfc-8785-plus-nfc--and-that-is-why-the-tag-exists)
+- [Measured, not asserted](#measured-not-asserted)
+- [Conformance](#conformance)
+- [Upstream proposals](#two-things-worth-raising-upstream)
+- [Limits](#limits)
+- [Prior art](#prior-art)
 
 ## Scope
 
@@ -146,4 +160,4 @@ redaction, and **#72** (`sic_facts`) closed encoding substitution. Nothing here
 should duplicate #72 — check its address format for a canonicalization
 identifier before adopting the ruleset tag.
 
-Apache-2.0.
+Apache-2.0. See [LICENSE](LICENSE), [VERIFICATION.md](VERIFICATION.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
